@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Perfil de usuario:
+    //   - read: cualquier usuario autenticado (necesario para el ranking del club y la vista admin)
+    //   - write / create: solo el propio usuario sobre su documento
+    match /users/{userId} {
+      allow read:         if request.auth != null;
+      allow create, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Sesiones:
+    //   - read: cualquier autenticado (ranking + heatmap por club)
+    //   - write / delete: solo el dueño
+    //   - create: solo si el nuevo doc tiene uid == auth.uid
+    match /sessions/{sessionId} {
+      allow read:   if request.auth != null;
+      allow write:  if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+    }
+  }
+}

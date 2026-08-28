@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pateadores URT — Logo H">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a2e22"/>
+      <stop offset="100%" stop-color="#0c1812"/>
+    </radialGradient>
+    <linearGradient id="ball" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a2b"/>
+      <stop offset="100%" stop-color="#d44e0b"/>
+    </linearGradient>
+    <linearGradient id="ballHi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fondo -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- letra H (trazos exteriores blancos + relleno azul) -->
+  <g>
+    <!-- pierna izquierda -->
+    <rect x="108" y="112" width="74" height="288" rx="6" fill="#ffffff"/>
+    <rect x="118" y="122" width="54" height="268" rx="4" fill="#1c2f5a"/>
+    <!-- pierna derecha -->
+    <rect x="330" y="112" width="74" height="288" rx="6" fill="#ffffff"/>
+    <rect x="340" y="122" width="54" height="268" rx="4" fill="#1c2f5a"/>
+    <!-- travesaño -->
+    <rect x="172" y="232" width="168" height="50" fill="#ffffff"/>
+    <rect x="172" y="242" width="168" height="30" fill="#1c2f5a"/>
+  </g>
+
+  <!-- pelota de rugby cruzando el travesaño -->
+  <g transform="translate(256 257) rotate(-22)">
+    <ellipse cx="0" cy="0" rx="92" ry="46" fill="url(#ball)" stroke="#ffffff" stroke-width="6"/>
+    <ellipse cx="-22" cy="-14" rx="60" ry="22" fill="url(#ballHi)"/>
+    <!-- costuras -->
+    <path d="M -60 0 L 60 0" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+      <line x1="-44" y1="-9" x2="-44" y2="9"/>
+      <line x1="-30" y1="-10" x2="-30" y2="10"/>
+      <line x1="-16" y1="-11" x2="-16" y2="11"/>
+      <line x1="0" y1="-12" x2="0" y2="12"/>
+      <line x1="16" y1="-11" x2="16" y2="11"/>
+      <line x1="30" y1="-10" x2="30" y2="10"/>
+      <line x1="44" y1="-9" x2="44" y2="9"/>
+    </g>
+  </g>
+</svg>
